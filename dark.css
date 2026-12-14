@@ -218,3 +218,10 @@ html[data-redash-dark] .query-execution-metadata :is(span,div):not(.anticon) { c
 html[data-redash-dark] .query-execution-metadata strong { color: var(--rd-text) !important; }
 html[data-redash-dark] .query-execution-metadata .ant-btn { background: var(--rd-input) !important; color: var(--rd-text) !important; border-color: var(--rd-border) !important; box-shadow: none !important; }
 html[data-redash-dark] .query-execution-metadata .ant-btn:not(:disabled):is(:hover,:focus-visible) { background: #293d55 !important; color: #82b5fa !important; border-color: #82b5fa !important; }
+
+/* Remove the header background */
+html[data-redash-dark] .page-header-wrapper {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
