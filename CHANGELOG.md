@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1 — CSS organization and audit
+
+- Organized dark.css with documented sections.
+- Added a CSS cascade audit covering 180 rules.
+- Added automated CSS smoke tests.
+- Preserved existing CSS declarations, rule order, and appearance.
+
+
 ## 1.1.0 — English and Russian localization
 
 - Localized extension popup and metadata into English and Russian using Chrome i18n.
