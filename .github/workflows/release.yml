@@ -77,7 +77,30 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          version = os.environ["GITHUB_REF_NAME"].removeprefix("v")
+          changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          match = re.search(
+              rf"^## {re.escape(version)}(?:\\s|$)(.*?)(?=^## |\\Z)",
+              changelog,
+              flags=re.MULTILINE | re.DOTALL,
+          )
+          if not match:
+              raise SystemExit(f"No CHANGELOG.md section for version {version}")
+
+          notes = match.group(1).strip()
+          if not notes:
+              raise SystemExit(f"Empty release notes for version {version}")
+          Path("dist/release-notes.md").write_text(
+              f"## Redash Dark Mode v{version}\\n\\n{notes}\\n",
+              encoding="utf-8",
+          )
+          PY
           gh release create "$GITHUB_REF_NAME" dist/*.zip \
             --title "Redash Dark Mode $GITHUB_REF_NAME" \
-            --generate-notes \
+            --notes-file dist/release-notes.md \
             --verify-tag
