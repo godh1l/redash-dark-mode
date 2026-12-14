@@ -1,24 +1,24 @@
-# История изменений
+# Changelog
 
-## 1.0.2 — оптимизация производительности и проверки
+## 1.0.2 — Performance improvements and automated checks
 
-- Оптимизирована обработка изменений DOM: повторное сканирование ограничено изменёнными областями страницы, с объединением событий.
-- Сохранено полное сканирование при загрузке страницы и переключении темы.
-- Добавлены автоматические тесты обработки DOM, проверки JavaScript и корректности manifest.json в GitHub Actions.
-- Логика разрешений на сайты и внешний вид расширения не изменены.
+- Optimized DOM change handling: repeated scans now focus on affected subtrees and coalesce multiple mutations.
+- Retained full-document scans on initial page load and when the appearance mode changes.
+- Added tests for DOM scanning, JavaScript syntax, and the extension manifest in GitHub Actions.
+- Kept the appearance and per-site permissions model unchanged.
 
-## 1.0.1 — оформление заголовков
+## 1.0.1 — Page header styling
 
-- Убран фон и тень верхней панели в тёмной теме, заголовок и кнопки остаются видимыми.
-- Добавлена автоматическая сборка ZIP-архивов в GitHub Actions и публикация релизных архивов по тегам.
+- Removed the page-header background and shadow in dark mode while preserving titles and action buttons.
+- Added automatic ZIP packaging in GitHub Actions and release publishing from version tags.
 
-## 1.0.0 — универсальное подключение сайтов
+## 1.0.0 — User-selected Redash sites
 
-- Добавлена возможность подключать и отключать выбранные пользователем установки Redash.
-- Убрана фиксированная привязка к одному домену.
-- Для доступа к сайтам используются необязательные разрешения браузера.
-- Сохранены светлый, тёмный и системный режимы оформления.
-- Сохранены существующие CSS-правила и логика оформления.
-- Добавлены иконки расширения и инструкции по установке.
+- Added enable/disable controls for user-selected Redash installations.
+- Removed the hard-coded hostname restriction.
+- Added optional browser host permissions, granted separately for each site.
+- Preserved Light, Dark, and System appearance modes.
+- Preserved existing CSS rules and interface styling.
+- Added extension icons and installation instructions.
 
-**Примечание:** сборка с универсальным подключением заменяет более ранний вариант версии `1.0.0`, который работал только на одном заранее заданном сайте. Переход на универсальную сборку требует заново подключить сайт в меню расширения.
+**Note:** This universal build supersedes an earlier site-specific build also labeled `1.0.0`. Users upgrading from that earlier build must re-enable their Redash site in the extension popup.
