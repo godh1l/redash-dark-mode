@@ -1,4 +1,28 @@
-html[data-redash-dark]{color-scheme:dark;--rd-bg:#121417;--rd-panel:#1c2025;--rd-input:#252a31;--rd-border:#353b44;--rd-text:#e1e4e8;--rd-muted:#a4adb9;background:var(--rd-bg)!important;color:var(--rd-text)!important}
+/*
+ * Redash Dark Mode — stylesheet organization
+ *
+ * Sections are ordered by the historical CSS cascade, not by component.
+ * Do not reorder or deduplicate rules solely to group selectors: overrides
+ * and specificity can depend on their original position.
+ *
+ * SECTION INDEX
+ * 01 Base theme, generic surfaces, inputs and Plotly
+ * 02 Structural surfaces and loading states
+ * 03 Query panels, tags, alerts and neutral surfaces
+ * 04 Contrast and interaction states
+ * 05 Inspected DOM contrast fixes
+ * 06 Pivot controls and dialogs
+ * 07 Plotly annotations and interactions
+ * 08 Home page favorites
+ * 09 JSON Viewer
+ * 10 Visualization Editor and Cohort
+ * 11 Query visualization tabs and disabled checkboxes
+ * 12 Query execution metadata
+ * 13 Page header background
+ *
+ * The section comments are navigational. See docs/css-audit.md for selector
+ * collisions. Intentional override chains must be checked visually.
+ */html[data-redash-dark]{color-scheme:dark;--rd-bg:#121417;--rd-panel:#1c2025;--rd-input:#252a31;--rd-border:#353b44;--rd-text:#e1e4e8;--rd-muted:#a4adb9;background:var(--rd-bg)!important;color:var(--rd-text)!important}
 [data-redash-dark] :is(body,#root,#app,.page-wrapper,.page-content,.dashboard-page,.dashboard-wrapper,.query-page,.query-editor-page,.content){background-color:var(--rd-bg)!important;color:var(--rd-text)!important}
 [data-redash-dark] :is(.panel,.panel-default,.panel-body,.panel-heading,.widget,.dashboard-widget,.visualization-container,.query-editor,.query-editor-wrapper,.schema-browser,.tile,.card,.ant-card,.ant-modal-content,.ant-modal-header,.ant-modal-footer,.modal-content,.modal-header,.modal-footer,.dropdown-menu,.ant-select-dropdown,.ant-picker-panel-container,.ant-popover-inner,.ant-tooltip-inner,.ant-menu,.ant-drawer-content,.ant-table,.ant-table-container,.ant-table-thead>tr>th,.ant-table-tbody>tr>td,.table,table,.navbar,.page-header,.parameter-container,.query-results,.bg-white){background-color:var(--rd-panel)!important;color:var(--rd-text)!important;border-color:var(--rd-border)!important}
 [data-redash-dark] :is(input:not([type=checkbox]):not([type=radio]),textarea,select,.form-control,.ant-input,.ant-input-affix-wrapper,.ant-select-selector,.ant-picker,.ant-btn-default,.btn-default,.ant-input-number,.ant-pagination-item,.ant-pagination-item-link){background-color:var(--rd-input)!important;color:var(--rd-text)!important;border-color:var(--rd-border)!important}
@@ -26,7 +50,7 @@ html[data-redash-dark]{color-scheme:dark;--rd-bg:#121417;--rd-panel:#1c2025;--rd
 [data-redash-dark] .js-plotly-plot .modebar{background:transparent!important}
 [data-redash-dark] .js-plotly-plot .modebar-btn path{fill:#a4adb9!important}
 
-/* v0.2: component surfaces and loading states */
+/* SECTION 02 | Structural surfaces and loading states */
 [data-redash-dark] :is(.dashboard-header,.dashboard-header-wrapper,.dashboard-title,.dashboard-page-header,.page-header-wrapper,.page-header-content,.widget-header,.widget-title,.visualization-title,.parameter-list,.parameters,.parameters-container,.parameter-wrapper,.parameter-input,.query-parameters,.query-editor-controls,.query-editor-footer,.query-results-footer,.query-result-footer,.query-results-toolbar,.schema-browser-wrapper,.schema-browser-container,.schema-browser-header,.schema-browser-controls,.query-editor-sidebar,.query-editor-container,.query-editor-main,.query-editor-results,.query-editor-layout,.resize-handle,.resizer,.gutter,.ant-layout,.ant-layout-header,.ant-layout-content,.ant-layout-sider,.ant-table-header,.ant-table-content,.ant-table-body,.ant-table-summary,.ant-table-cell-fix-left,.ant-table-cell-fix-right,.bg-light,.bg-light-gray,.bg-gray,.bg-white){background-color:var(--rd-panel)!important;color:var(--rd-text)!important;border-color:var(--rd-border)!important}
 [data-redash-dark] :is(.widget-header,.widget-title,.visualization-title,.dashboard-title,.dashboard-header,.parameter-list,.parameter-container) :is(span,label,h1,h2,h3,h4,h5){color:var(--rd-text)!important}
 [data-redash-dark] :is(.ant-menu-item-selected,.ant-menu-item-active,.list-group-item.active,.nav-pills>li.active>a,.nav-pills .active,.ant-menu-submenu-selected,.ant-select-item-option-selected){background-color:#293d55!important;color:#b9d6ff!important}
@@ -50,7 +74,7 @@ html[data-redash-dark]{color-scheme:dark;--rd-bg:#121417;--rd-panel:#1c2025;--rd
 [data-redash-dark] [data-rd-ink]{color:var(--rd-text)!important}
 [data-redash-dark] [data-rd-loader]{background:linear-gradient(90deg,#303740 25%,#414b57 50%,#303740 75%)!important;background-size:200% 100%!important}
 
-/* v0.3: query panels, tags, alerts and custom neutral surfaces */
+/* SECTION 03 | Query panels, tags, alerts and neutral surfaces */
 [data-redash-dark] :is(.tag,.tags .label,.tags a,.tag-list a,.tag-list .badge,.tag-count,.badge,.ant-badge-count,.label-default,.label-tag,[class*="tag-count"],[class*="tagCount"]){color:#cbd5e1!important}
 [data-redash-dark] :is(.ant-picker-input>input,.ant-picker-input>input:disabled,.date-range-picker input,input[readonly],.ant-select-selection-placeholder){color:#cbd5e1!important;-webkit-text-fill-color:#cbd5e1!important;opacity:1!important}
 [data-redash-dark] :is(.ant-picker-dropdown .ant-picker-range-arrow,.ant-popover-arrow-content,.ant-picker-range-arrow){background:var(--rd-panel)!important;border-color:var(--rd-panel)!important}
@@ -67,7 +91,7 @@ html[data-redash-dark]{color-scheme:dark;--rd-bg:#121417;--rd-panel:#1c2025;--rd
 [data-redash-dark] [data-rd-neutral-text]{color:#cbd5e1!important}
 [data-redash-dark] [data-rd-neutral-border]{border-top-color:#353b44!important}
 
-/* v0.4: targeted contrast and interaction states */
+/* SECTION 04 | Contrast and interaction states */
 html[data-redash-dark] :is(thead,thead tr,thead th,thead td,[role=columnheader],.ant-table-thead,.rt-thead,.rt-th,.table-header,.table-header-cell,.table-visualization th){background:#252a31!important;color:#e1e4e8!important;border-color:#353b44!important}
 html[data-redash-dark] :is(.ant-picker-cell-disabled,.ant-picker-cell-disabled .ant-picker-cell-inner,.ant-picker-cell-disabled::before,.ant-calendar-disabled-cell,.ant-calendar-disabled-cell .ant-calendar-date){background:#20252c!important;color:#929ca9!important}
 html[data-redash-dark] :is(.ant-picker-cell-in-range::before,.ant-picker-cell-range-start::before,.ant-picker-cell-range-end::before,.ant-picker-cell-range-hover::before,.ant-picker-cell-range-hover-start::before,.ant-picker-cell-range-hover-end::before,.ant-calendar-in-range-cell::before){background:#293d55!important}
@@ -94,7 +118,7 @@ html[data-redash-dark] [data-rd4-border]{border-color:#485361!important}
 html[data-redash-dark] [data-rd4-surface]{background-color:#1c2025!important}
 html[data-redash-dark] [data-rd4-header]{background-color:#252a31!important;color:#e1e4e8!important}
 
-/* v0.5: inspected DOM and contrast fixes */
+/* SECTION 05 | Inspected DOM contrast fixes */
 html[data-redash-dark] .query-fullscreen > nav.resizable-component,
 html[data-redash-dark] .query-fullscreen :is(.editor__left__schema,.editor__left__data-source,.schema-container,.schema-control,.resizable-component,.react-resizable-handle){background-color:var(--rd-panel)!important;border-color:var(--rd-border)!important}
 html[data-redash-dark] .query-fullscreen :is(.react-resizable-handle,.resizable-component)::after{border-color:var(--rd-border)!important}
@@ -120,7 +144,7 @@ html[data-redash-dark] [data-rd5-green]{color:#65d99a!important}
 html[data-redash-dark] [data-rd5-red]{color:#ff858b!important}
 html[data-redash-dark] [data-rd5-header]{background:#252a31!important;color:#e1e4e8!important}
 
-/* v0.6: pivot controls and accessible dialogs */
+/* SECTION 06 | Pivot controls and dialogs */
 html[data-redash-dark] :is(.pvtUi,.pvtUi > tbody > tr > td,.pvtAxisContainer,.pvtVals,.pvtUnused,.pvtRows,.pvtCols,.pvtRenderer,.pvtOutput){background:var(--rd-panel)!important;color:var(--rd-text)!important;border-color:var(--rd-border)!important}
 html[data-redash-dark] :is(.pvtAttr,.pvtDropdownValue,.pvtDropdownCurrent,.pvtDropdownMenu,.pvtFilterBox,.pvtSearch,.pvtUi select,.pvtUi input){background:var(--rd-input)!important;color:var(--rd-text)!important;border-color:var(--rd-border)!important}
 html[data-redash-dark] :is(.pvtDropdownMenu,.pvtFilterBox){box-shadow:0 4px 14px #0006!important}
@@ -132,7 +156,7 @@ html[data-redash-dark] :is(.ant-modal-confirm-content,.ant-modal-body,.modal-bod
 html[data-redash-dark] :is(.ant-switch:not(.ant-switch-checked)){background:#485361!important}
 html[data-redash-dark] :is(.ant-modal-confirm-body,.ant-modal-confirm-body-wrapper){color:var(--rd-text)!important}
 
-/* v0.7: Plotly annotations and interaction contrast */
+/* SECTION 07 | Plotly annotations and interactions */
 html[data-redash-dark] .svg-container svg.main-svg .annotation-text,
 html[data-redash-dark] .svg-container svg.main-svg .g-gtitle text{fill:#cbd5e1!important}
 html[data-redash-dark] :is(.ant-dropdown-menu-item,.ant-dropdown-menu-submenu-title,.dropdown-menu>li>a,.dropdown-item):is(:hover,:focus,.ant-dropdown-menu-item-active,.active),
@@ -143,12 +167,12 @@ html[data-redash-dark] :is(.ant-modal-close,.modal-header .close):hover{color:#e
 html[data-redash-dark] :is(.ant-tabs-nav-add,.add-visualization-button,.ant-tabs-extra-content button):not(:disabled):not([aria-disabled=true]){color:#cbd5e1!important}
 html[data-redash-dark] :is(.ant-tabs-nav-add,.add-visualization-button,.ant-tabs-extra-content button):not(:disabled):not([aria-disabled=true]):hover{color:#e1e4e8!important;background-color:#293d55!important}
 
-/* v0.8: home favorites headings */
+/* SECTION 08 | Home page favorites */
 html[data-redash-dark] .home-favorites-list p.c-black {
     color: var(--rd-text) !important;
 }
 
-/* JSON Viewer: preserve syntax highlighting on dark surfaces. */
+/* SECTION 09 | JSON Viewer (preserve syntax highlighting) */
 html[data-redash-dark] .jvi-root { color: #cbd5e1 !important; }
 html[data-redash-dark] .jvi-root :is(.jvi-item,.jvi-block,.jvi-punctuation,.jvi-toggle,.jvi-toggle i) { color: #a4adb9 !important; }
 html[data-redash-dark] .jvi-root :is(.jvi-string) { color: #86d69a !important; }
@@ -158,7 +182,7 @@ html[data-redash-dark] .jvi-root :is(.jvi-comment,.jvi-ellipsis,.jvi-summary,.jv
 html[data-redash-dark] .jvi-root .jvi-toggle:hover i { color: #e1e4e8 !important; }
 html[data-redash-dark] .jvi-root .jvi-block { border-color: #505966 !important; }
 
-/* v0.10: Visualization Editor controls and Cohort. */
+/* SECTION 10 | Visualization Editor and Cohort */
 html[data-redash-dark] .ant-tabs:has([data-test^="VisualizationEditor.Tabs."]) .ant-tabs-nav::before {
   border-bottom: 1px solid var(--rd-border) !important;
 }
@@ -188,7 +212,7 @@ html[data-redash-dark] .cornelius-table :is(td,th) { border-color: var(--rd-bord
 html[data-redash-dark] .cornelius-table :is(.cornelius-label,.cornelius-people,.cornelius-time) { color: var(--rd-text) !important; }
 html[data-redash-dark] .cornelius-table tbody :is(.cornelius-label,.cornelius-people) { background-color: var(--rd-panel) !important; }
 
-/* v0.11: query visualization tabs and disabled checkboxes. */
+/* SECTION 11 | Query visualization tabs and disabled checkboxes */
 html[data-redash-dark] .ant-tabs .ant-tabs-nav:has([data-test^="QueryPageVisualizationTab"])::before {
   border-bottom: 1px solid var(--rd-border) !important;
 }
@@ -207,7 +231,7 @@ html[data-redash-dark] .ant-checkbox.ant-checkbox-disabled .ant-checkbox-inner {
 html[data-redash-dark] .ant-checkbox.ant-checkbox-disabled.ant-checkbox-checked .ant-checkbox-inner::after { border-color: #89929e !important; opacity: 1 !important; }
 html[data-redash-dark] .ant-checkbox.ant-checkbox-disabled.ant-checkbox-indeterminate .ant-checkbox-inner::after { background-color: #89929e !important; }
 
-/* v0.11.2: query execution metadata, verified DOM selector. */
+/* SECTION 12 | Query execution metadata */
 html[data-redash-dark] .query-execution-metadata {
   background: var(--rd-panel) !important;
   color: var(--rd-muted) !important;
@@ -219,7 +243,7 @@ html[data-redash-dark] .query-execution-metadata strong { color: var(--rd-text) 
 html[data-redash-dark] .query-execution-metadata .ant-btn { background: var(--rd-input) !important; color: var(--rd-text) !important; border-color: var(--rd-border) !important; box-shadow: none !important; }
 html[data-redash-dark] .query-execution-metadata .ant-btn:not(:disabled):is(:hover,:focus-visible) { background: #293d55 !important; color: #82b5fa !important; border-color: #82b5fa !important; }
 
-/* Remove the header background */
+/* SECTION 13 | Page header background (retain title and actions) */
 html[data-redash-dark] .page-header-wrapper {
     background: transparent !important;
     background-color: transparent !important;
