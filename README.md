@@ -187,4 +187,5 @@ The extension is currently distributed as source code and an unpacked ZIP. It is
 
 ## License
 
-No license is currently declared in this repository. Public visibility alone does not grant permission to reuse, modify, or redistribute the code. A license can be added separately if the project is intended for open-source distribution.
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
