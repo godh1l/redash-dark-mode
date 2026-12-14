@@ -4,7 +4,7 @@
 
 It works with **user-selected Redash installations** rather than a hard-coded hostname. The extension supports Google Chrome and other Chromium-based browsers on Windows and macOS.
 
-> **Current version:** **1.0.2** · **Distribution:** manual installation from GitHub · **Chrome Web Store:** not published
+> **Current version:** **1.1.0** · **Distribution:** manual installation from GitHub · **Chrome Web Store:** not published
 
 ## Features
 
@@ -26,11 +26,15 @@ It works with **user-selected Redash installations** rather than a hard-coded ho
 
 **[Download the latest release](https://github.com/godh1l/redash-dark-mode/releases/latest)**
 
-On the release page, expand **Assets** and download the extension's ZIP archive (for example, `redash-dark-mode-v1.0.2.zip`).
+On the release page, expand **Assets** and download the extension's ZIP archive (for example, `redash-dark-mode-v1.1.0.zip`).
 
 If no release has been published yet, you can obtain the same source files through **Code → Download ZIP** in this repository.
 
 The ZIP file is **not** installed directly. Extract it first, then select the extracted directory in your browser's extension manager.
+
+## Languages
+
+The extension popup and browser metadata are localized into **English** and **Russian** using Chrome's built-in localization system. Chrome selects the interface language automatically; English is the fallback language. No language-specific site permissions are required.
 
 ## Installation
 

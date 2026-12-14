@@ -59,7 +59,7 @@ jobs:
           mkdir -p dist
           zip -q -r "dist/redash-dark-mode-v$version.zip" \
             manifest.json background.js content.js dark.css site.js \
-            popup.html popup.js icons README.md CHANGELOG.md PRIVACY.md LICENSE
+            popup.html popup.js icons _locales README.md CHANGELOG.md PRIVACY.md LICENSE
           unzip -t "dist/redash-dark-mode-v$version.zip" | tail -n 1
 
       - name: Save ZIP for every main branch build
