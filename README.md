@@ -181,14 +181,6 @@ redash-dark-mode/
 - Check browser site permissions and enable it again through the popup.
 - If you upgraded from a single-domain version, reconnect the site.
 
-## Releases and changelog
-
-- **Latest version:** **1.0.0**
-- **[Releases](https://github.com/godh1l/redash-dark-mode/releases)**
-- **[Changelog](CHANGELOG.md)**
-
-The extension is currently distributed as source code and an unpacked ZIP. It is **not yet available in the Chrome Web Store**.
-
 ## License
 
 This project is licensed under the MIT License.
