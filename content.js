@@ -8,13 +8,17 @@ media.addEventListener('change',apply);
 // Inspect structural surfaces only; never modify chart series or table body cells.
 let pending = false;
 const structural = 'header,footer,aside,section,div,th,button,label,span';
-function scan(){
-  pending=false;
+// Scan only a changed subtree. A full-document scan is reserved for startup and theme switches.
+function scan(root=document){
+  const queryAll = selector => {
+    const matches = root.nodeType === 1 && root.matches(selector) ? [root] : [];
+    return matches.concat(Array.from(root.querySelectorAll(selector)));
+  };
   if(!document.documentElement.hasAttribute('data-redash-dark')) return;
   // Neutral-only fallback for custom HTML widgets and query panel wrappers.
   const rgb = value => { const m = value.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/); return m ? m.slice(1).map(Number) : null; };
   const neutral = (v, spread=20) => v && Math.max(...v)-Math.min(...v)<=spread;
-  for(const el of document.querySelectorAll('div,section,aside,footer,span,p,strong,b,small,label,a')){
+  for(const el of queryAll('div,section,aside,footer,span,p,strong,b,small,label,a')){
     if(el.closest('svg,canvas,.ace_editor,tbody,[contenteditable=true],.ant-alert,.alert,button,.btn,.ant-btn')) continue;
     const st=getComputedStyle(el), bg=rgb(st.backgroundColor), ink=rgb(st.color);
     if(neutral(bg) && Math.min(...bg)>=235) el.setAttribute('data-rd-neutral-bg','');
@@ -22,7 +26,7 @@ function scan(){
     const border=rgb(st.borderTopColor);
     if(el.closest('[data-rd-neutral-bg]') && neutral(border) && Math.min(...border)>=220 && parseFloat(st.borderTopWidth)>0) el.setAttribute('data-rd-neutral-border','');
   }
-  for(const el of document.querySelectorAll(structural)){
+  for(const el of queryAll(structural)){
     if(el.closest('svg,canvas,.ace_editor,tbody,.markdown, .markdown-body,[contenteditable=true]')) continue;
     const cls=typeof el.className==='string'?el.className:'';
     const loader=/skeleton|shimmer|loading-placeholder|placeholder-loading/i.test(cls);
@@ -37,7 +41,7 @@ function scan(){
   }
   // Restrict fallback to widget text and query schema ancestors; preserve chart traces.
   const widgetRoot = '.widget,.dashboard-widget,.visualization-container,.react-json-view,.json-viewer';
-  for(const el of document.querySelectorAll('div,span,p,strong,b,small,td,th')){
+  for(const el of queryAll('div,span,p,strong,b,small,td,th')){
     if(el.closest('svg,canvas,.ace_editor,button,input,[contenteditable=true],.ant-picker-dropdown,.ant-select-dropdown')) continue;
     if(!el.closest(widgetRoot)) continue;
     const st=getComputedStyle(el), ink=rgb(st.color), bg=rgb(st.backgroundColor);
@@ -50,7 +54,7 @@ function scan(){
     if(el.matches('th,[role=columnheader]') && neutral(bg) && Math.min(...bg)>220) el.setAttribute('data-rd4-header','');
     if(el.closest('.react-json-view,.json-viewer') && parseFloat(st.borderLeftWidth)>0) el.setAttribute('data-rd4-border','');
   }
-  for(const root of document.querySelectorAll('.schema-browser,[class*="schema-browser"],[class*="SchemaBrowser"]')){
+  for(const root of queryAll('.schema-browser,[class*="schema-browser"],[class*="SchemaBrowser"]')){
     let el=root;
     for(let i=0;el && i<5 && el!==document.body;i++,el=el.parentElement){
       if(el.querySelector('.ace_editor')) break;
@@ -60,7 +64,7 @@ function scan(){
   }
 
   // Inline text colors in custom HTML, including table body content.
-  for(const el of document.querySelectorAll('[style]')){
+  for(const el of queryAll('[style]')){
     if(el.closest('svg,canvas,.ace_editor,.pvtTable,.react-json-view,.json-viewer,button,input,[contenteditable=true],.ant-alert,.alert')) continue;
     if(!el.style.color || !el.textContent.trim()) continue;
     const ink=rgb(el.style.color);
@@ -70,7 +74,7 @@ function scan(){
     else if(g>r*1.35 && g>b*1.2 && g<180) el.setAttribute('data-rd5-green','');
     else if(r>g*1.5 && r>b*1.3 && r<220) el.setAttribute('data-rd5-red','');
   }
-  for(const el of document.querySelectorAll('thead th,thead td,[role=columnheader]')){
+  for(const el of queryAll('thead th,thead td,[role=columnheader]')){
     if(el.closest('.pvtTable')) continue;
     const bg=rgb(getComputedStyle(el).backgroundColor);
     if(neutral(bg) && Math.min(...bg)>220) el.setAttribute('data-rd5-header','');
@@ -78,7 +82,7 @@ function scan(){
 
   // Map the original inline heatmap color, not the numeric cell value.
   // CSS variables are only consumed in dark mode; original styles stay intact.
-  for(const el of document.querySelectorAll('.pvtTable td.pvtVal')){
+  for(const el of queryAll('.pvtTable td.pvtVal')){
     const source=rgb(el.style.backgroundColor);
     let bg='', ink='';
     if(source && !neutral(source,0)){
@@ -99,7 +103,53 @@ function scan(){
   }
 
 }
-function schedule(){if(!pending){pending=true;requestAnimationFrame(scan);}}
-new MutationObserver(schedule).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','data-redash-dark']});
-document.addEventListener('DOMContentLoaded',schedule);
+// Coalesce DOM mutations and scan only the smallest affected roots.
+const dirtyRoots = new Set();
+let fullScan = false;
+function flushScan() {
+  pending = false;
+  if (fullScan) {
+    fullScan = false;
+    dirtyRoots.clear();
+    scan();
+    return;
+  }
+  const roots = [...dirtyRoots];
+  dirtyRoots.clear();
+  for (const root of roots) {
+    if (!root.isConnected) continue;
+    if (roots.some(other => other !== root && other.contains(root))) continue;
+    scan(root);
+  }
+}
+function schedule(root=document.documentElement) {
+  if (root === document.documentElement || !root.isConnected) {
+    fullScan = true;
+    dirtyRoots.clear();
+  } else if (!fullScan) {
+    dirtyRoots.add(root);
+    // On large DOM updates, one full scan is cheaper than many subtree scans.
+    if (dirtyRoots.size > 40) {
+      fullScan = true;
+      dirtyRoots.clear();
+    }
+  }
+  if (!pending) {
+    pending = true;
+    requestAnimationFrame(flushScan);
+  }
+}
+new MutationObserver(records => {
+  for (const record of records) {
+    if (record.attributeName === 'data-redash-dark') {
+      schedule();
+      return;
+    }
+    schedule(record.target);
+  }
+}).observe(document.documentElement, {
+  subtree: true, childList: true, attributes: true,
+  attributeFilter: ['class', 'style', 'data-redash-dark']
+});
+document.addEventListener('DOMContentLoaded', () => schedule());
 schedule();
