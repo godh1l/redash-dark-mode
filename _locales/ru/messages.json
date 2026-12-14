@@ -1,0 +1,71 @@
+{
+  "extensionName": {
+    "message": "Redash Dark Mode"
+  },
+  "extensionDescription": {
+    "message": "Тёмная тема для выбранных пользователем сайтов Redash с режимами светлой, тёмной и системной темы."
+  },
+  "theme": {
+    "message": "Тема"
+  },
+  "light": {
+    "message": "Светлая"
+  },
+  "dark": {
+    "message": "Тёмная"
+  },
+  "system": {
+    "message": "Системная"
+  },
+  "redashConnection": {
+    "message": "Подключение Redash"
+  },
+  "checkingCurrentSite": {
+    "message": "Проверяю текущий сайт…"
+  },
+  "enableOnThisSite": {
+    "message": "Включить на этом сайте"
+  },
+  "disableOnThisSite": {
+    "message": "Отключить на этом сайте"
+  },
+  "connectingAdvice": {
+    "message": "Подключайте только сайты Redash, которым доверяете. Доступ запрашивается отдельно для каждого сайта."
+  },
+  "enabledStatus": {
+    "message": "Тема включена для этого сайта."
+  },
+  "disabledStatus": {
+    "message": "Сайт пока не подключён."
+  },
+  "permissionDenied": {
+    "message": "Разрешение не предоставлено."
+  },
+  "openRedash": {
+    "message": "Откройте страницу Redash по адресу http:// или https://."
+  },
+  "enableFailed": {
+    "message": "Не удалось включить: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "disableFailed": {
+    "message": "Не удалось отключить: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "initializationFailed": {
+    "message": "Ошибка инициализации: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  }
+}

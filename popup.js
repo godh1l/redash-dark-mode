@@ -1,4 +1,9 @@
 const $ = id => document.getElementById(id);
+const t = (key, substitutions) => chrome.i18n.getMessage(key, substitutions) || key;
+for (const el of document.querySelectorAll('[data-i18n]')) {
+  el.textContent = t(el.dataset.i18n);
+}
+document.documentElement.lang = chrome.i18n.getUILanguage().split('-')[0];
 let activeOrigin = null;
 let activeTabId = null;
 let busy = false;
@@ -19,7 +24,7 @@ async function refreshSiteStatus() {
   const enabled = enabledOrigins.includes(activeOrigin) && hasAccess;
   $('enable').hidden = enabled;
   $('disable').hidden = !enabled;
-  $('status').textContent = enabled ? 'Тема включена для этого сайта.' : 'Сайт пока не подключён.';
+  $('status').textContent = enabled ? t('enabledStatus') : t('disabledStatus');
   setBusy(false);
 }
 
@@ -33,7 +38,7 @@ async function initialize() {
   activeTabId = tab?.id ?? null;
   activeOrigin = siteFromUrl(tab?.url);
   if (!activeOrigin) {
-    $('site').textContent='Откройте страницу Redash по адресу http:// или https://.';
+    $('site').textContent=t('openRedash');
     $('enable').hidden=true;
     return;
   }
@@ -51,7 +56,7 @@ $('enable').addEventListener('click', async () => {
   setBusy(true);
   try {
     if (!await request) {
-      $('status').textContent='Разрешение не предоставлено.';
+      $('status').textContent=t('permissionDenied');
       return;
     }
     await registerSite(origin);
@@ -60,7 +65,7 @@ $('enable').addEventListener('click', async () => {
     await refreshSiteStatus();
     // Reload so both CSS and JS enter at document_start, even on an already-open page.
     if (activeTabId !== null) await chrome.tabs.reload(activeTabId);
-  } catch(e) {showError('Не удалось включить: '+e.message);}
+  } catch(e) {showError(t('enableFailed', [e.message]));}
   finally {setBusy(false);}
 });
 
@@ -74,8 +79,8 @@ $('disable').addEventListener('click', async () => {
     await chrome.permissions.remove({origins:[sitePattern(activeOrigin)]});
     await refreshSiteStatus();
     if (activeTabId !== null) await chrome.tabs.reload(activeTabId);
-  } catch(e) {showError('Не удалось отключить: '+e.message);}
+  } catch(e) {showError(t('disableFailed', [e.message]));}
   finally {setBusy(false);}
 });
 
-initialize().catch(e=>showError('Ошибка инициализации: '+e.message));
+initialize().catch(e=>showError(t('initializationFailed', [e.message])));

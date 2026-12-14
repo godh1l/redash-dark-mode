@@ -1,0 +1,71 @@
+{
+  "extensionName": {
+    "message": "Redash Dark Mode"
+  },
+  "extensionDescription": {
+    "message": "Dark theme for user-selected Redash sites, with Light, Dark and System modes."
+  },
+  "theme": {
+    "message": "Theme"
+  },
+  "light": {
+    "message": "Light"
+  },
+  "dark": {
+    "message": "Dark"
+  },
+  "system": {
+    "message": "System"
+  },
+  "redashConnection": {
+    "message": "Redash connection"
+  },
+  "checkingCurrentSite": {
+    "message": "Checking current site…"
+  },
+  "enableOnThisSite": {
+    "message": "Enable on this site"
+  },
+  "disableOnThisSite": {
+    "message": "Disable on this site"
+  },
+  "connectingAdvice": {
+    "message": "Only connect Redash sites you trust. Access is requested separately for each site."
+  },
+  "enabledStatus": {
+    "message": "Theme enabled for this site."
+  },
+  "disabledStatus": {
+    "message": "This site is not connected yet."
+  },
+  "permissionDenied": {
+    "message": "Permission was not granted."
+  },
+  "openRedash": {
+    "message": "Open a Redash page using http:// or https://."
+  },
+  "enableFailed": {
+    "message": "Could not enable: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "disableFailed": {
+    "message": "Could not disable: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "initializationFailed": {
+    "message": "Initialization failed: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  }
+}

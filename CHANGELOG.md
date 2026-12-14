@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — English and Russian localization
+
+- Localized extension popup and metadata into English and Russian using Chrome i18n.
+- Added English fallback and automatic language selection from the browser.
+- Added automated translation completeness, placeholder, and manifest permission checks.
+- Preserved per-site activation and optional host permissions.
+
+
 ## 1.0.2 — Performance improvements and automated checks
 
 - Optimized DOM change handling: repeated scans now focus on affected subtrees and coalesce multiple mutations.
