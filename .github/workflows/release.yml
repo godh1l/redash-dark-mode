@@ -85,7 +85,7 @@ jobs:
           version = os.environ["GITHUB_REF_NAME"].removeprefix("v")
           changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
           match = re.search(
-              rf"^## {re.escape(version)}(?:\\s|$)(.*?)(?=^## |\\Z)",
+              rf"^## {re.escape(version)}(?:\s|$)(.*?)(?=^## |\Z)",
               changelog,
               flags=re.MULTILINE | re.DOTALL,
           )
@@ -96,7 +96,7 @@ jobs:
           if not notes:
               raise SystemExit(f"Empty release notes for version {version}")
           Path("dist/release-notes.md").write_text(
-              f"## Redash Dark Mode v{version}\\n\\n{notes}\\n",
+              f"## Redash Dark Mode v{version}\n\n{notes}\n",
               encoding="utf-8",
           )
           PY
