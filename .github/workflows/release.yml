@@ -6,6 +6,9 @@ on:
       - main
     tags:
       - 'v*'
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -17,6 +20,32 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Validate extension source
+        shell: bash
+        run: |
+          set -euo pipefail
+          for script in background.js content.js popup.js site.js; do
+            node --check "$script"
+          done
+          node --test tests/*.test.js
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("manifest.json").read_text(encoding="utf-8"))
+          assert manifest["manifest_version"] == 3
+          assert manifest["background"]["service_worker"] == "background.js"
+          assert manifest["version"].count(".") == 2
+          required = [
+              "manifest.json", "background.js", "content.js", "dark.css",
+              "site.js", "popup.html", "popup.js", "LICENSE",
+          ]
+          for filename in required:
+              assert Path(filename).is_file(), f"Missing required file: {filename}"
+          for filename in manifest.get("icons", {}).values():
+              assert Path(filename).is_file(), f"Missing icon: {filename}"
+          print("Manifest and required files validated")
+          PY
 
       - name: Validate version and package extension
         shell: bash
