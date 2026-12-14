@@ -10,14 +10,15 @@ function harness() {
   const scheduled = [];
   let observerCallback;
   const calls = [];
+  let dark = false;
   const root = {
     nodeType: 1,
     isConnected: true,
     contains: node => node === root,
     matches: () => false,
     querySelectorAll: selector => { calls.push(['root', selector]); return []; },
-    hasAttribute: () => false,
-    toggleAttribute() {}
+    hasAttribute: name => name === 'data-redash-dark' && dark,
+    toggleAttribute(_name, enabled) { dark = enabled; }
   };
   const branch = {
     nodeType: 1,
