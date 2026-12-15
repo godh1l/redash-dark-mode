@@ -249,3 +249,16 @@ html[data-redash-dark] .page-header-wrapper {
     background-color: transparent !important;
     box-shadow: none !important;
 }
+
+/* Table Visualization Editor: renamed column labels */
+html[data-redash-dark]
+.ant-collapse-header
+[data-test^="Table.Column."][data-test$=".Name"]
+.ant-typography-secondary,
+html[data-redash-dark]
+.ant-collapse-header
+[data-test^="Table.Column."][data-test$=".Name"]
+.ant-typography-secondary i {
+    color: var(--rd-muted) !important;
+    opacity: 1 !important;
+}
