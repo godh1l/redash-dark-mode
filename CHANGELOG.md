@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2 — Table column label contrast
+
+- Fixed low-contrast renamed column labels in the Table Visualization Editor.
+- Improved readability of secondary column names in dark mode.
+- Preserved existing table styling and behavior.
+
+
 ## 1.1.1 — CSS organization and audit
 
 - Organized dark.css with documented sections.
