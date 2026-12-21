@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.0 — Native Redash dark theme
+
+- Replaced the hand-written stylesheet and the page-scanning heuristics with a port of a
+  native Redash dark theme: `dark.css` is now generated from a Redash build by
+  `tools/build-dark-css.mjs`.
+- One palette for the whole UI; Ant Design components are colored through their own theme
+  variables; Ace editor in "Tomorrow Night" colors; Plotly charts, funnels and the pivot
+  heatmap match the native theme.
+- `content.js` no longer inspects or marks page elements: it only switches the theme and
+  maps pivot heatmap colors.
+- The theme now stays off on the login page, public dashboards and embeds, and on a Redash
+  that already has its own dark theme.
+- Tests for the generator, the generated stylesheet and the theme switch.
+
 ## 1.1.2 — Table column label contrast
 
 - Fixed low-contrast renamed column labels in the Table Visualization Editor.

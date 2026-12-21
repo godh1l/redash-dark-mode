@@ -1,0 +1,61 @@
+/*
+ * Stock Redash: colors that the native dark theme sets from JavaScript.
+ * They are inline styles here, hence !important. Copied into dark.css by
+ * tools/build-dark-css.mjs (comments are dropped).
+ */
+
+/* Plotly charts. The native theme relayouts the chart (chartTheme.ts):
+ * paper/plot background = surface, font = text, grid = border, hover labels =
+ * surface-hover with text color. Plotly derives the modebar colors from the paper
+ * background. Not portable: its axis color also makes Plotly draw axis lines, which
+ * stock charts don't have (there is no line element to color). */
+html[data-redash-dark] .js-plotly-plot .svg-container > .main-svg:first-child {
+  background: var(--rd-surface) !important;
+}
+html[data-redash-dark] .js-plotly-plot :is(.bglayer .bg, .legend > .bg) {
+  fill: var(--rd-surface) !important;
+}
+/* Every text in Plotly's default font color (#444): ticks, titles, legend, annotations. */
+html[data-redash-dark] .js-plotly-plot text[style*="fill: rgb(68, 68, 68)"] {
+  fill: var(--rd-text) !important;
+}
+html[data-redash-dark] .js-plotly-plot :is(.gridlayer path, .zerolinelayer path) {
+  stroke: var(--rd-border) !important;
+}
+html[data-redash-dark] .js-plotly-plot :is(.hovertext, .axistext) path {
+  fill: var(--rd-surface-hover) !important;
+  stroke: #fff !important;
+}
+/* The value part of a hover label; the series name keeps the series color. */
+html[data-redash-dark] .js-plotly-plot :is(.hovertext text.nums, .axistext text) {
+  fill: var(--rd-text) !important;
+}
+html[data-redash-dark] .js-plotly-plot .plotly:hover .modebar--hover .modebar-group,
+html[data-redash-dark] .js-plotly-plot .modebar:not(.modebar--hover) .modebar-group {
+  background-color: color-mix(in srgb, var(--rd-surface) 50%, transparent) !important;
+}
+html[data-redash-dark] .js-plotly-plot .modebar-btn .icon path {
+  fill: rgba(255, 255, 255, 0.3) !important;
+}
+html[data-redash-dark] .js-plotly-plot :is(.modebar-btn:hover, .modebar-btn.active) .icon path {
+  fill: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Funnel bars (funnel/Renderer: ColorPalette.Cyan and the FunnelBar default #dadada). */
+html[data-redash-dark] .funnel-visualization-container .funnel-bar-center .funnel-bar-value {
+  background-color: var(--rd-funnel-bar) !important;
+}
+html[data-redash-dark] .funnel-visualization-container .funnel-percent-column .funnel-bar-value {
+  background-color: var(--rd-grid) !important;
+}
+
+/* Pivot "Table Heatmap": colors computed by content.js (surface -> --rd-heat). */
+html[data-redash-dark] .pvtTable td[style*="--rdx-pivot-bg"] {
+  background-color: var(--rdx-pivot-bg) !important;
+  color: var(--rdx-pivot-ink) !important;
+}
+
+/* SelectItemsDialog footer text (inline rgba(0, 0, 0, 0.5); .text-muted natively). */
+html[data-redash-dark] .ant-modal-footer .d-flex > .flex-fill.m-r-5[style*="color"] {
+  color: var(--rd-text-muted) !important;
+}
